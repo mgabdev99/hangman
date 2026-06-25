@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Styles/style.css">
+    <title>Hangman</title>
+</head>
+<body>
+    <div class="GameManager">
+        <div class="content">
+            <h3>Failed!</h3>
+            <p>The word was: <b id="lose"></b></p>
+            <button class="uj" onclick="location.reload()">Újra</button>
+        </div>
+    </div>
+
+    <div class="GameManagerWin">
+        <div class="content">
+            <h3>Good job!</h3>
+            <p>The word was: <b id="w"></b></p>
+            <button class="uj" onclick="location.reload()">Újra</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <img id="hang" src="Media/hang.png" width="90%" height="90%">
+
+        <ul class="word">
+        </ul>
+
+        <ul class="help">
+        </ul>
+
+        <div class="buttons">
+            <button>A</button>
+            <button>B</button>
+            <button>C</button>
+            <button>D</button>
+            <button>E</button>
+            <button>F</button>
+            <button>G</button>
+            <button>H</button>
+            <button>I</button>
+            <button>J</button>
+            <button>K</button>
+            <button>L</button>
+            <button>M</button>
+            <button>N</button>
+            <button>O</button>
+            <button>P</button>
+            <button>Q</button>
+            <button>R</button>
+            <button>S</button>
+            <button>T</button>
+            <button>U</button>
+            <button>V</button>
+            <button>W</button>
+            <button>X</button>
+            <button>Y</button>
+            <button>Z</button>
+        </div>
+
+    </div>
+
+    <script>
+        const words = [
+        "DOG", "TABLE", "BLUE"
+        ];
+
+        const helps = ["ANIMAL", "OBJECT", "COLOR"
+        ];
+
+        const wordtoShow = document.querySelector(".word");
+        const wordtoHelp = document.querySelector(".help");
+        let gameWord;
+
+        function randomElement() {
+            let choice = Math.floor(Math.random()*words.length)
+            gameWord = words[choice];
+            helpWord = helps[choice];
+            wordtoShow.innerHTML = gameWord.split("").map(() => `<li class="letter">&nbsp</li>`).join("");
+            wordtoHelp.innerText = helpWord;
+
+        }
+
+        randomElement();
+
+        const allButtons = document.querySelectorAll("button");
+        let clicked = "A";
+        let diffChars = str => new Set(str).size;
+        let guesses = 0;
+        let wrong = 0;
+        let used = [];
+        let guess = false;
+        let images = ["Media/positions/pos1.png", "Media/positions/pos2.png", "Media/positions/pos3.png", "Media/positions/pos4.png", "Media/positions/pos5.png", "Media/positions/pos6.png",
+            "Media/positions/pos7.png", "Media/positions/pos8.png", "Media/positions/pos9.png", "Media/positions/pos10.png"
+        ];
+
+        for (let i = 0; i < allButtons.length; i++) {
+            const current = allButtons[i];
+            current.addEventListener('click', (event) => {const text = event.target.textContent.trim(); 
+                clicked = text;
+                event.target.disabled = true;
+                for (let j = 0; j < gameWord.length; j++) {
+                    if (gameWord[j] == clicked) {
+
+                        document.g
+
+                        wordtoShow.querySelectorAll("li")[j].innerText = clicked;
+
+                        if (!used.includes(clicked))
+                            guesses++;
+
+                        used.push(clicked);
+
+                        if (guesses == diffChars(gameWord))
+                            guess = true;
+
+                        if (guess) {
+                            document.getElementById("w").innerText = gameWord;
+                            const over = document.querySelector('.GameManagerWin');
+                            over.style.display = 'flex';
+                        }
+
+                    } 
+
+                }
+
+                if (!gameWord.includes(text)){
+                    wrong++;
+                    document.getElementById("hang").src = images[wrong-1];
+                }
+
+                if (wrong == 10 && !guess){
+                    document.getElementById("lose").innerText = gameWord;
+                    const over = document.querySelector('.GameManager');
+                    over.style.display = 'flex';
+                }
+            })
+        }
+
+    </script>
+    
+</body>
+</html>

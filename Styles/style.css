@@ -1,0 +1,145 @@
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    background: #0dbfdfc9;
+    min-height: 100vh;
+}
+
+button:disabled {
+    background-color: #000;
+    color: antiquewhite;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    background: #f0f0f0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    box-sizing: border-box;
+    padding: 20px;
+}
+
+#hang {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 30px;
+}
+
+.word {
+    display: flex;
+    gap: 10px;
+    list-style: none;
+    justify-content: center;
+    padding: 0;
+    margin: 30px 0;
+}
+
+.word .letter {
+    width: 24px;
+    border-bottom: 3px solid #000;
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.word .letter.good {
+    border-color: transparent;
+    margin-top: -3px;
+}
+
+.help {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: center;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.buttons button {
+    width: calc(100% / 8 - 5px);
+
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 600;
+
+    background: #0dbfdfc9;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+
+    padding: 10px 0;
+}
+
+.buttons button:hover {
+    background: rgb(61, 201, 201);
+}
+
+.GameManager,
+.GameManagerWin {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    justify-content: center;
+    align-items: center;
+
+    background: #094a5594;
+    z-index: 1000;
+}
+
+.GameManager .content,
+.GameManagerWin .content {
+    background: #e7f0f1c9;
+    width: calc(100% - 40px);
+    max-width: 400px;
+
+    padding: 25px;
+    border-radius: 5px;
+    text-align: center;
+
+    font-size: 1.1rem;
+    box-sizing: border-box;
+}
+
+.GameManager button,
+.GameManagerWin button {
+    padding: 10px 35px;
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 600;
+    background: #0dbfdfc9;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    .buttons button {
+        font-size: 1.5rem;
+    }
+
+    .word .letter {
+        width: 18px;
+        font-size: 1.6rem;
+    }
+}
